@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 MODEL = "gemini-3.6-flash"
 DAILY_REQUEST_LIMIT = int(os.getenv("AI_CHAT_DAILY_LIMIT", "1500"))
 MAX_TOKENS = 1024
+# Nginx bricht nach 60 s mit 504 ab; Gemini muss deutlich vorher aufgeben,
+# damit der Chat die regelbasierte Antwort liefern kann.
+LLM_TIMEOUT_MS = int(os.getenv("AI_CHAT_LLM_TIMEOUT_MS", "15000"))
 
 _model = None
 _initialized = False
@@ -43,11 +46,15 @@ def _init():
     _initialized = True
     try:
         from google import genai
+        from google.genai import types
         api_key = os.getenv("GEMINI_API_KEY", "")
         if not api_key:
             logger.warning("GEMINI_API_KEY nicht gesetzt — LLM-Fallback deaktiviert")
             return False
-        client = genai.Client(api_key=api_key)
+        client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(timeout=LLM_TIMEOUT_MS),
+        )
         _model = client
         logger.info("Gemini-API-Client initialisiert (Modell: %s)", MODEL)
         return True

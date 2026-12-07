@@ -58,7 +58,11 @@ async function send(text) {
     typing.textContent = resp.reply;
     payloadCard(resp.payload);
   } catch (err) {
-    typing.textContent = 'Fehler: ' + err.message;
+    // Keine rohe Nginx-HTML-Seite im Chat zeigen
+    const status = parseInt(err.message, 10);
+    typing.textContent = (status >= 500 || !status)
+      ? 'Der Assistent antwortet gerade nicht. Bitte versuche es in einem Moment nochmals.'
+      : 'Diese Anfrage konnte nicht verarbeitet werden (Fehler ' + status + ').';
   }
 }
 
