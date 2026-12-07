@@ -141,21 +141,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Statistik-Seite nur im Admin-Modus im Menue zeigen
-  const nav = document.querySelector('.navbar-nav');
-  if (adminModus && nav && !nav.querySelector('a[href="/statistik.html"]')) {
-    const aktiv = window.location.pathname === '/statistik.html' ? ' active' : '';
-    nav.insertAdjacentHTML('beforeend',
-      `<li class="nav-item"><a class="nav-link${aktiv}" href="/statistik.html">Statistik</a></li>`);
-  }
-
   Api.track();
 
   const menu = document.getElementById('link-menu');
   if (menu) {
-    menu.innerHTML = EXTERNAL_LINKS.map(l =>
-      `<li><a class="dropdown-item" href="${l.url}" target="_blank" rel="noopener">${l.label}</a></li>`
-    ).join('');
+    // Eigene Seiten oben (gleicher Tab), externe Links darunter (neuer Tab)
+    menu.innerHTML =
+      '<li><a class="dropdown-item" href="/statistik.html">Nutzungsstatistik</a></li>' +
+      '<li><hr class="dropdown-divider"></li>' +
+      EXTERNAL_LINKS.map(l =>
+        `<li><a class="dropdown-item" href="${l.url}" target="_blank" rel="noopener">${l.label}</a></li>`
+      ).join('');
   }
 
   fusszeileFuellen();
