@@ -28,6 +28,24 @@ const Api = {
     if (!resp.ok) throw new Error(`${resp.status} ${await resp.text()}`);
     return resp.json();
   },
+  // Anonyme Nutzungsstatistik: Seitenaufruf bzw. angezeigte Stadt melden.
+  // Keine Cookies, keine IDs im Browser; der Server bildet eine Tages-ID.
+  // Im Admin-Modus wird nichts gezaehlt (eigene Besuche verfaelschen sonst).
+  _gemeldet: new Set(),
+  track(city) {
+    if (localStorage.getItem('ai_admin') === '1') return;
+    const key = city || '';
+    if (this._gemeldet.has(key)) return;
+    this._gemeldet.add(key);
+    const url = new URL('/api/track', window.location.origin);
+    url.searchParams.set('env', this.env());
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page: window.location.pathname, city: city || null }),
+      keepalive: true,
+    }).catch(() => {});
+  },
 };
 
 // Zuletzt gewaehlte Einstellungen merken (Stadt, Modell, Zeitraum, Horizont).
@@ -122,6 +140,16 @@ document.addEventListener('DOMContentLoaded', () => {
       box.classList.add('d-none');
     }
   }
+
+  // Statistik-Seite nur im Admin-Modus im Menue zeigen
+  const nav = document.querySelector('.navbar-nav');
+  if (adminModus && nav && !nav.querySelector('a[href="/statistik.html"]')) {
+    const aktiv = window.location.pathname === '/statistik.html' ? ' active' : '';
+    nav.insertAdjacentHTML('beforeend',
+      `<li class="nav-item"><a class="nav-link${aktiv}" href="/statistik.html">Statistik</a></li>`);
+  }
+
+  Api.track();
 
   const menu = document.getElementById('link-menu');
   if (menu) {

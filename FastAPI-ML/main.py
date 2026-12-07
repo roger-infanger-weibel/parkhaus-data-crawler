@@ -13,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 import config
-from api import routes_accuracy, routes_chat, routes_forecast, routes_meta
+from api import routes_accuracy, routes_chat, routes_forecast, routes_meta, routes_usage
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
@@ -71,6 +71,7 @@ app.include_router(routes_meta.router)
 app.include_router(routes_forecast.router)
 app.include_router(routes_accuracy.router)
 app.include_router(routes_chat.router)
+app.include_router(routes_usage.router)
 
 app.mount(
     "/", StaticFiles(directory=Path(__file__).parent / "static", html=True),

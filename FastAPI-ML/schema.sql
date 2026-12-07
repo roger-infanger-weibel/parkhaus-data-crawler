@@ -104,3 +104,16 @@ CREATE TABLE IF NOT EXISTS ai_chat_log (
     bot_text      TEXT NOT NULL,
     KEY idx_chat_session (session_id, ts)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Anonyme Nutzungsstatistik (api/routes_usage.py). Keine IPs, keine Cookies:
+-- visitor ist ein Tages-Hash aus IP, Browser und Geheimwert.
+CREATE TABLE IF NOT EXISTS ai_usage_events (
+    id       BIGINT AUTO_INCREMENT PRIMARY KEY,
+    ts       DATETIME NOT NULL,
+    day      DATE NOT NULL,
+    visitor  CHAR(16) NOT NULL,
+    page     VARCHAR(32) NOT NULL,
+    city     VARCHAR(32) NULL,
+    KEY idx_usage_day (day),
+    KEY idx_usage_day_city (day, city)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

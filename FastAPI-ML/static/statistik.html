@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Nutzungsstatistik</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/app.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand navbar-dark bg-dark px-3 mb-4">
+  <a class="navbar-brand" href="/">🅿️ Parkhaus <span>KI</span>-Prognose</a>
+  <ul class="navbar-nav me-auto">
+    <li class="nav-item"><a class="nav-link" href="/">Prognose</a></li>
+    <li class="nav-item"><a class="nav-link" href="/accuracy.html">Genauigkeit</a></li>
+    <li class="nav-item"><a class="nav-link" href="/chat.html">Chat-Assistent</a></li>
+    <li class="nav-item"><a class="nav-link" href="/doku.html">Dokumentation</a></li>
+    <li class="nav-item"><a class="nav-link" href="/techdoc.html">TechDoc</a></li>
+  </ul>
+  <div class="dropdown me-3">
+    <button class="btn btn-sm btn-outline-light dropdown-toggle" type="button"
+            data-bs-toggle="dropdown" aria-expanded="false">Links</button>
+    <ul class="dropdown-menu dropdown-menu-end" id="link-menu"></ul>
+  </div>
+  <div class="env-box d-none">
+    <select id="env-select" class="form-select form-select-sm w-auto">
+      <option value="prod">Prod</option>
+      <option value="test">Test</option>
+    </select>
+  </div>
+</nav>
+
+<div class="container" style="max-width: 1000px;">
+  <div class="d-flex align-items-center mb-3">
+    <h4 class="mb-0 me-auto">Nutzungsstatistik</h4>
+    <label for="days-select" class="me-2 small text-muted">Zeitraum</label>
+    <select id="days-select" class="form-select form-select-sm w-auto">
+      <option value="30">30 Tage</option>
+      <option value="90">90 Tage</option>
+      <option value="365">1 Jahr</option>
+      <option value="3650">alles</option>
+    </select>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><div class="card p-3"><div class="small text-muted">Besucher heute</div><div class="fs-3" id="kpi-heute">–</div></div></div>
+    <div class="col-6 col-md-3"><div class="card p-3"><div class="small text-muted">Ø Besucher pro Tag</div><div class="fs-3" id="kpi-schnitt">–</div></div></div>
+    <div class="col-6 col-md-3"><div class="card p-3"><div class="small text-muted">Besuche im Zeitraum</div><div class="fs-3" id="kpi-besuche">–</div></div></div>
+    <div class="col-6 col-md-3"><div class="card p-3"><div class="small text-muted">Seitenaufrufe im Zeitraum</div><div class="fs-3" id="kpi-aufrufe">–</div></div></div>
+  </div>
+
+  <div id="leer" class="alert alert-secondary d-none">
+    Noch keine Daten im gewählten Zeitraum. Die Zählung läuft ab der Installation dieser Version.
+  </div>
+
+  <h6>Besucher pro Tag</h6>
+  <div class="mb-4" style="position: relative; height: 260px;"><canvas id="chart-tage"></canvas></div>
+
+  <h6>Besucher pro Stadt und Tag</h6>
+  <div class="mb-4" style="position: relative; height: 260px;"><canvas id="chart-staedte"></canvas></div>
+
+  <h6>Seiten</h6>
+  <table class="table table-sm mb-3" style="max-width: 520px;">
+    <thead><tr><th>Seite</th><th class="text-end">Besuche</th><th class="text-end">Aufrufe</th></tr></thead>
+    <tbody id="seiten-body"></tbody>
+  </table>
+
+  <p class="text-muted small">
+    Besucher = verschiedene Personen pro Tag, anonym gezählt: ohne Cookies und
+    ohne gespeicherte IP-Adressen. Wer an mehreren Tagen kommt, zählt jeden Tag
+    neu. «Besuche» = Summe der Besucher über alle Tage. Bots ohne JavaScript und
+    Aufrufe im Admin-Modus werden nicht gezählt.
+  </p>
+  <footer id="app-footer" class="text-muted small pb-3"></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js?v=28"></script>
+<script src="js/statistik.js?v=1"></script>
+</body>
+</html>

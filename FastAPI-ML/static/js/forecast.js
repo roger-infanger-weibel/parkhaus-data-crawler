@@ -201,6 +201,7 @@ function showLoading(on) {
 async function loadForecasts() {
   showLoading(true);
   const city = document.getElementById('city-select').value;
+  Api.track(city);
   try {
   const data = await Api.get(`/api/forecast/current/${city}`);
   current = data;
