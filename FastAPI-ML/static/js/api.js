@@ -132,9 +132,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const sel = document.getElementById('env-select');
   if (sel) {
     const box = sel.closest('.env-box') || sel;
+    Api.setEnv('prod');
     if (adminModus) {
       box.classList.remove('d-none');
-      sel.value = Api.env();
+      sel.value = 'prod';
       sel.disabled = true;
     } else {
       box.classList.add('d-none');
