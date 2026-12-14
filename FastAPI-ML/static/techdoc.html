@@ -526,6 +526,19 @@ FastAPI-ML (Port 80)
             <p class="ch-react">Ursache: Gemini <code>thinking_config</code> konnte leere <code>response.text</code> liefern. Thinking-Budget entfernt, leere Antworten abgefangen (Fallback auf statische Meldung statt leere Zeile), <code>response.text</code> Zugriff mit try/except gesichert.</p></td></tr>
   </tbody></table>
 
+  <div class="ch-day">7. Dezember 2026</div>
+  <table class="table table-sm"><tbody>
+    <tr><td style="width:100px"><span class="ch-tag ch-feat">Feature</span></td>
+        <td><p class="ch-req">Anonyme Nutzungsstatistik mit eigener Seite</p>
+            <p class="ch-react">Neuer Endpoint <code>POST /api/track</code> meldet Seitenaufrufe und Stadt. Besucher-ID ist ein Tages-Hash aus IP, Browser und Geheimwert — keine Cookies, keine IP-Adressen in der DB, Bots und Admin-Modus werden ignoriert. Neue Seite <code>statistik.html</code> zeigt Besucher pro Tag, Städteverteilung und Seitenaufrufe. <code>GET /api/usage/summary</code> liefert die Daten. Neue Tabelle <code>ai_usage_events</code>.</p></td></tr>
+    <tr><td style="width:100px"><span class="ch-tag ch-fix">Fix</span></td>
+        <td><p class="ch-req">Chat hängt bei unbekannten Fragen bis zum Nginx-Timeout</p>
+            <p class="ch-react">Gemini-Fallback bricht nach 15 s ab (<code>AI_CHAT_LLM_TIMEOUT_MS</code>), statt den Request bis zum Nginx-504 nach 60 s hängen zu lassen. Chat zeigt bei Serverfehlern einen kurzen Hinweis statt roher Nginx-HTML-Seite.</p></td></tr>
+    <tr><td style="width:100px"><span class="ch-tag ch-feat">Feature</span></td>
+        <td><p class="ch-req">Import alter Nginx-Logs in Nutzungsstatistik</p>
+            <p class="ch-react">Neues Script <code>scripts/import_nginx_logs.py</code> übernimmt historische Nginx-Logs nach den gleichen Regeln wie die Live-Erfassung (nur Browser mit Frontend-API-Aufrufen, Tages-Hash statt IP). Statistik-Link im Menü «Links» auf allen Seiten verfügbar.</p></td></tr>
+  </tbody></table>
+
   <div class="ch-day">23. November 2026</div>
   <table class="table table-sm"><tbody>
     <tr><td style="width:100px"><span class="ch-tag ch-fix">Fix</span></td>
