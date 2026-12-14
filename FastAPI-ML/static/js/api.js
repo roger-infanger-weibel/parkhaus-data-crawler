@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (adminModus) {
       box.classList.remove('d-none');
       sel.value = Api.env();
-      sel.addEventListener('change', () => { Api.setEnv(sel.value); location.reload(); });
+      sel.disabled = true;
     } else {
       box.classList.add('d-none');
     }
