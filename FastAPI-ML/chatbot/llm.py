@@ -123,13 +123,20 @@ def ask(user_text: str, env: str, context: str = "") -> str | None:
             config=types.GenerateContentConfig(
                 system_instruction=system,
                 max_output_tokens=MAX_TOKENS,
-                thinking_config=types.ThinkingConfig(thinking_budget=128),
                 automatic_function_calling=types.AutomaticFunctionCallingConfig(
                     disable=True,
                 ),
             ),
         )
-        reply = response.text
+        try:
+            reply = (response.text or "").strip()
+        except (ValueError, AttributeError):
+            logger.warning("Gemini response hat kein text-Attribut: %s",
+                           getattr(response, 'candidates', 'N/A'))
+            return None
+        if not reply:
+            logger.warning("Gemini gab leere Antwort zurueck")
+            return None
         usage = response.usage_metadata
         in_tok = usage.prompt_token_count or 0
         out_tok = usage.candidates_token_count or 0

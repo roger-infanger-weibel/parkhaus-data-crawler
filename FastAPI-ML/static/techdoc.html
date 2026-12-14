@@ -519,6 +519,13 @@ FastAPI-ML (Port 80)
               color: #888; border-bottom: 1px solid #dee2e6; padding-bottom: 0.3rem; margin: 1.2rem 0 0.5rem; }
   </style>
 
+  <div class="ch-day">14. Dezember 2026</div>
+  <table class="table table-sm"><tbody>
+    <tr><td style="width:100px"><span class="ch-tag ch-fix">Fix</span></td>
+        <td><p class="ch-req">Chat gibt manchmal leere Antworten</p>
+            <p class="ch-react">Ursache: Gemini <code>thinking_config</code> konnte leere <code>response.text</code> liefern. Thinking-Budget entfernt, leere Antworten abgefangen (Fallback auf statische Meldung statt leere Zeile), <code>response.text</code> Zugriff mit try/except gesichert.</p></td></tr>
+  </tbody></table>
+
   <div class="ch-day">23. November 2026</div>
   <table class="table table-sm"><tbody>
     <tr><td style="width:100px"><span class="ch-tag ch-fix">Fix</span></td>

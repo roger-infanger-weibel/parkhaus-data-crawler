@@ -99,6 +99,8 @@ class RuleBasedEngine(ChatEngine):
                 "Entschuldigung, da ist etwas schiefgelaufen. Versuche es bitte nochmals.",
                 None,
             )
+        if not reply or not reply.strip():
+            reply = R.FALLBACK
         self._log(env, session_id, text, intent, entities, reply)
         return ChatResponse(reply, intent, self._entities_out(entities), payload)
 
