@@ -19,7 +19,6 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import config
 import db
 
 random.seed(42)
@@ -36,7 +35,7 @@ PAGES_NO_CITY = [
     ("statistik", 5),
 ]
 
-ENV = config.ACTIVE_ENV
+ENV = "prod"
 
 
 def fake_visitor(day: date, n: int) -> str:
